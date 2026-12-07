@@ -12,19 +12,16 @@ PImage EYE;
 
 eye[] E;
 
+eyesocket[] ES;
+
 Apple A;
 
 
 void setup() {
   size(600, 400);
   A = new Apple();
-  E = new eye[12];
-  
-  for (int i = 0; i < 6; i++) {
-    
-    E[i] = new eye(random(70, 205), (140 + i*25));
-    
-  }
+
+   start();
 
   appy = loadImage("apple.png");
   EYE = loadImage("eye.png");
@@ -43,7 +40,9 @@ void draw() {
   A.drawapple();
 
   for (int i = 0; i <6; i++) {
+    ES[i].displaysocket();
     E[i].draweye();
+    
   }
 }
 
@@ -59,7 +58,28 @@ void drawbin() {
 
   // text for bin
 
-  fill(255, 100, 102);
+  fill(0, 100, 0);
   textSize(32);
   text("eyes", 470, 270);
+}
+
+void mousePressed(){
+start();
+
+}
+
+//will run in setup and on the replay button when i get that set up
+void start(){
+  //arrays for eyess and eye socketes 
+  E = new eye[6];
+  ES = new eyesocket[6];
+
+//gives the constructor positions for the items to draw
+  for (int i = 0; i < 6; i++) {
+
+    E[i] = new eye(random(70, 205), (140 + i*25));
+    ES[i] = new eyesocket(random(70, 205), (140 + i*25));
+  }
+
+
 }

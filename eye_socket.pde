@@ -1,0 +1,17 @@
+class eyesocket {
+
+
+  PVector position;
+  eyesocket(float tempX, float tempY ) {
+    position = new PVector(tempX, tempY);
+  }
+
+  //draws the eye sockets that dont move just stay in place
+
+  void displaysocket () {
+    fill(170, 7, 5);
+    ellipse(position.x, position.y, 45, 30 );
+    fill(45, 2, 0);
+    ellipse(position.x, position.y-3, 45, 25 );
+  }
+}
