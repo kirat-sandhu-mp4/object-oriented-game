@@ -74,7 +74,9 @@ void drawbin() {
 }
 
 void mousePressed() {
-  start1();
+ // start1();
+ 
+ 
 }
 
 //will run in setup and on the replay button when i get that set up
