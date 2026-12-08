@@ -10,6 +10,9 @@
 PImage appy;
 PImage EYE;
 
+boolean didloose = false;
+float count;
+
 eye[] E;
 
 eyesocket[] ES;
@@ -18,10 +21,11 @@ Apple A;
 
 
 void setup() {
+
   size(600, 400);
   A = new Apple();
 
-   start();
+  start1();
 
   appy = loadImage("apple.png");
   EYE = loadImage("eye.png");
@@ -29,12 +33,19 @@ void setup() {
 
 void draw() {
 
+
+  count = frameCount / 100;
+
+  if (count == 2) {
+    loose();
+  }
   //background color
   background(186, 232, 204);
   //table apple is sitting on
   fill(108, 61, 17);
   rect(0, 260, 600, 180);
   drawbin();
+  println(count);
 
 
   A.drawapple();
@@ -42,7 +53,6 @@ void draw() {
   for (int i = 0; i <6; i++) {
     ES[i].displaysocket();
     E[i].draweye();
-    
   }
 }
 
@@ -63,23 +73,29 @@ void drawbin() {
   text("eyes", 470, 270);
 }
 
-void mousePressed(){
-start();
-
+void mousePressed() {
+  start1();
 }
 
 //will run in setup and on the replay button when i get that set up
-void start(){
-  //arrays for eyess and eye socketes 
-  E = new eye[6];
+void start1() {
+
+  count = 0;
+
+  //arrays for eyess and eye socketes
+   E = new eye[6];
   ES = new eyesocket[6];
 
-//gives the constructor positions for the items to draw
+  //gives the constructor positions for the items to draw
   for (int i = 0; i < 6; i++) {
 
-    E[i] = new eye(random(70, 205), (140 + i*25));
+       E[i] = new eye(random(70, 205), (140 + i*25));
     ES[i] = new eyesocket(random(70, 205), (140 + i*25));
   }
+}
 
-
+void loose() {
+  didloose = true;
+  fill (255, 0, 0);
+  rect(0, 0, 400, 600);
 }
