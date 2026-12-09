@@ -10,8 +10,12 @@
 PImage appy;
 PImage EYE;
 
-boolean didloose = false;
+
+boolean didlose = false;
 float count;
+
+float posX;
+float posY;
 
 eye[] E;
 
@@ -36,9 +40,7 @@ void draw() {
 
   count = frameCount / 100;
 
-  if (count == 2) {
-    loose();
-  }
+
   //background color
   background(186, 232, 204);
   //table apple is sitting on
@@ -53,6 +55,10 @@ void draw() {
   for (int i = 0; i <6; i++) {
     ES[i].displaysocket();
     E[i].draweye();
+  }
+  
+    if (count > 2) {
+   lose();
   }
 }
 
@@ -73,10 +79,10 @@ void drawbin() {
   text("eyes", 470, 270);
 }
 
-void mousePressed() {
- // start1();
- 
- 
+void mousePressed(){
+count = 0;
+
+
 }
 
 //will run in setup and on the replay button when i get that set up
@@ -90,14 +96,16 @@ void start1() {
 
   //gives the constructor positions for the items to draw
   for (int i = 0; i < 6; i++) {
-
-       E[i] = new eye(random(70, 205), (140 + i*25));
-    ES[i] = new eyesocket(random(70, 205), (140 + i*25));
+    posX = random(70, 205);
+    
+    
+       E[i] = new eye(posX, (140 + i*25));
+    ES[i] = new eyesocket(posX, (140 + i*25));
   }
 }
 
-void loose() {
-  didloose = true;
+void lose() {
+  didlose = true;
   fill (255, 0, 0);
-  rect(0, 0, 400, 600);
+ rect(0, 0, 600, 400);
 }
