@@ -1,5 +1,5 @@
 //NEEDS:
-//win/loss condition 
+//win/loss condition
 //way to restart without needing to rerun the code : GOT IT
 //use 2 user defined classes: yea
 //have something that uses PVector for position velocity AND acceleration probobly for the eye
@@ -13,17 +13,22 @@ PImage EYE;
 //my test boolean
 boolean example = false;
 
+boolean isgot = false;
+
+float timerLength = 100; //the number to count up to
+float timerValue = 0; //the count value right now
+
 //boolean i use to check if you lost
 boolean didlose = false;
-//counts up to test the restart function 
+//counts up to test the restart function
 float count;
 
-//position for the eyes and eye sockets 
+//position for the eyes and eye sockets
 float posX;
 
 //sets up array for eyes
 eye[] E;
-
+eye E1 ;
 eyesocket[] ES;
 
 Apple A;
@@ -97,6 +102,22 @@ void mousePressed() {
     count = 0;
     start1();
   }
+
+
+  if (example == true) {
+    isgot = true;
+  }
+}
+
+void mouseDragged() {
+  if (mouseX < 450) {
+    if (mousePressed == true) {
+      fill (0);
+      ellipse(mouseX, 100, 200, 200);
+    }
+  } else if (mouseX > 450) {
+    E1.dropeye();
+  }
 }
 
 //will run in setup and on the replay button when i get that set up
@@ -122,8 +143,8 @@ void lose() {
   didlose = true;
   fill (255, 0, 0);
   rect(0, 0, 600, 400);
-  
-  
+
+
   fill(0);
   textSize(52);
   text("Click anywhere to restart", 0, 200);
