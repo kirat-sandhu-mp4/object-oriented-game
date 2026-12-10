@@ -1,22 +1,27 @@
 //NEEDS:
-//win/loss condition
-//way to restart without needing to rerun the code
-//use 2 user defined classes
+//win/loss condition 
+//way to restart without needing to rerun the code : GOT IT
+//use 2 user defined classes: yea
 //have something that uses PVector for position velocity AND acceleration probobly for the eye
-//use Array somewhere probably for the eye position
+//use Array somewhere probably for the eye position : yup
 //Comments
 
 //PImage for the apple cause i think its would look more uncanny if its an image of an apple
 PImage appy;
+//PImage for the eyes
 PImage EYE;
+//my test boolean
+boolean example = false;
 
-
+//boolean i use to check if you lost
 boolean didlose = false;
+//counts up to test the restart function 
 float count;
 
+//position for the eyes and eye sockets 
 float posX;
-float posY;
 
+//sets up array for eyes
 eye[] E;
 
 eyesocket[] ES;
@@ -36,9 +41,9 @@ void setup() {
 }
 
 void draw() {
-
-
-  count = frameCount / 100;
+  example = false;
+  didlose = false;
+  count = count + 0.005;
 
 
   //background color
@@ -56,9 +61,17 @@ void draw() {
     ES[i].displaysocket();
     E[i].draweye();
   }
-  
-    if (count > 2) {
-   lose();
+  println (count);
+
+  if (example == true) {
+    fill (0, 255, 0);
+    ellipse(width/2, height/2, 200, 200);
+  }
+
+  if (count > 2) {
+    lose();
+    didlose = true;
+  } else {
   }
 }
 
@@ -79,10 +92,11 @@ void drawbin() {
   text("eyes", 470, 270);
 }
 
-void mousePressed(){
-count = 0;
-
-
+void mousePressed() {
+  if (didlose == true) {
+    count = 0;
+    start1();
+  }
 }
 
 //will run in setup and on the replay button when i get that set up
@@ -91,15 +105,15 @@ void start1() {
   count = 0;
 
   //arrays for eyess and eye socketes
-   E = new eye[6];
+  E = new eye[6];
   ES = new eyesocket[6];
 
   //gives the constructor positions for the items to draw
   for (int i = 0; i < 6; i++) {
     posX = random(70, 205);
-    
-    
-       E[i] = new eye(posX, (140 + i*25));
+
+
+    E[i] = new eye(posX, (140 + i*25));
     ES[i] = new eyesocket(posX, (140 + i*25));
   }
 }
@@ -107,5 +121,10 @@ void start1() {
 void lose() {
   didlose = true;
   fill (255, 0, 0);
- rect(0, 0, 600, 400);
+  rect(0, 0, 600, 400);
+  
+  
+  fill(0);
+  textSize(52);
+  text("Click anywhere to restart", 0, 200);
 }

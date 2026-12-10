@@ -17,23 +17,23 @@ class eye {
     if (isMouseOver() == false) {
       imageMode(CENTER);
       image(EYE, position.x, position.y, size.x, size.y );
+    } else {
+      fill(170, 7, 5);
+      ellipse(position.x, position.y+10, 5, 20 );
+      example = true;    
     }
   }
 
   boolean isMouseOver() {
     if (mouseX > position.x - size.x/2 && mouseX < position.x + size.x/2 && mouseY > position.y - size.y/2 && mouseY < position.y + size.y/2) {
       return true;
-      
     } else {
       return false;
-    
     }
 
     // void moveeye(){
 
 
     // }
-
-
   }
 }
