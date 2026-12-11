@@ -46,13 +46,18 @@ void setup() {
 }
 
 void draw() {
+    //background color
+  background(186, 232, 204);
+  
+  
+  
+  
   example = false;
   didlose = false;
   count = count + 0.005;
 
 
-  //background color
-  background(186, 232, 204);
+
   //table apple is sitting on
   fill(108, 61, 17);
   rect(0, 260, 600, 180);

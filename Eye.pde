@@ -4,7 +4,7 @@ class eye {
   PVector position;
   PVector velocity;
   PVector size;
-  PVector acceleration; 
+  PVector acceleration;
 
   eye( float tempX, float tempY ) {
     position = new PVector(tempX, tempY);
@@ -15,11 +15,12 @@ class eye {
 
   void draweye() {
     if (isMouseOver() == false) {
+      fill(45, 2, 0);
+      ellipse(position.x, position.y-3, 45, 25 );
+    } else {
       imageMode(CENTER);
       image(EYE, position.x, position.y, size.x, size.y );
-    } else {
-      fill(170, 7, 5);
-      ellipse(position.x, position.y+10, 5, 20 );
+
       example = true;
     }
   }
