@@ -32,6 +32,7 @@ eye E1 ;
 eyesocket[] ES;
 
 Apple A;
+tweezer T;
 
 
 void setup() {
@@ -46,12 +47,12 @@ void setup() {
 }
 
 void draw() {
-    //background color
+  //background color
   background(186, 232, 204);
-  
-  
-  
-  
+
+
+
+
   example = false;
   didlose = false;
   count = count + 0.005;
@@ -64,13 +65,17 @@ void draw() {
   drawbin();
   println(count);
 
-
+  //calls the draw apple
   A.drawapple();
+
+
+//  T.drawtweezerO();
 
   for (int i = 0; i <6; i++) {
     ES[i].displaysocket();
-    E[i].draweye();
+     E[i].draweye();
   }
+  //checks the count value
   println (count);
 
   if (example == true) {
@@ -121,7 +126,6 @@ void mouseDragged() {
       ellipse(mouseX, 100, 200, 200);
     }
   } else if (mouseX > 450) {
-    E1.dropeye();
   }
 }
 

@@ -29,6 +29,8 @@ class eye {
     fill(0, 0, 255);
     ellipse(460, mouseY, 100, 100);
   }
+  //checks if the mouse is over the eye
+  
   boolean isMouseOver() {
     if (mouseX > position.x - size.x/2 && mouseX < position.x + size.x/2 && mouseY > position.y - size.y/2 && mouseY < position.y + size.y/2) {
       return true;
