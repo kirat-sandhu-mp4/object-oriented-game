@@ -164,4 +164,5 @@ void lose() {
   fill(0);
   textSize(52);
   text("Click anywhere to restart", 0, 200);
+   text("(test loss screen)", 0, 250);
 }
