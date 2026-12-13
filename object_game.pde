@@ -1,10 +1,10 @@
 //NEEDS:
-//win/loss condition
+//win/loss condition:got it close enough
 //way to restart without needing to rerun the code : GOT IT
 //use 2 user defined classes: yea
-//have something that uses PVector for position velocity AND acceleration probobly for the eye
+//have something that uses PVector for position velocity AND acceleration probobly for the eye: kinda have it not properly working but the code is commented out
 //use Array somewhere probably for the eye position : yup
-//Comments
+//Comments: i got some
 
 //PImage for the apple cause i think its would look more uncanny if its an image of an apple
 PImage appy;
@@ -34,27 +34,26 @@ eyesocket[] ES;
 Apple A;
 tweezer T;
 
-
+//runs once per program
 void setup() {
-
+//sets the size of the scene
   size(600, 400);
+  //calls the apple object
   A = new Apple();
-
+//runs my start program to reset everthing
   start1();
-
+//loads the pngs
   appy = loadImage("apple.png");
   EYE = loadImage("eye.png");
 }
-
+//runs everframe
 void draw() {
   //background color
   background(186, 232, 204);
-
-
-
-
+//sets variables to false
   example = false;
   didlose = false;
+  //arbritray counter to test the end game system
   count = count + 0.005;
 
 
@@ -62,7 +61,9 @@ void draw() {
   //table apple is sitting on
   fill(108, 61, 17);
   rect(0, 260, 600, 180);
+  //draws the bin the eyes are supposed to fall into
   drawbin();
+  //lets me check my count value
   println(count);
 
   //calls the draw apple
@@ -71,6 +72,7 @@ void draw() {
 
 //  T.drawtweezerO();
 
+//loop to create the eyes and eye sockets  
   for (int i = 0; i <6; i++) {
     ES[i].displaysocket();
      E[i].draweye();
@@ -78,11 +80,13 @@ void draw() {
   //checks the count value
   println (count);
 
+//makes a green test circle 
   if (example == true) {
     fill (0, 255, 0);
     ellipse(width/2, height/2, 200, 200);
   }
-
+  
+//temp loss checker if cound goes too high
   if (count > 2) {
     lose();
     didlose = true;
@@ -94,7 +98,7 @@ void draw() {
 
 void drawbin() {
 
-  //bin
+  //draws the bin 
   fill(120);
   rect(450, 230, 100, 80);
   fill(160);
@@ -108,17 +112,19 @@ void drawbin() {
 }
 
 void mousePressed() {
+  //if didlose is true reset the count to zero and randomize eyes if mouse is clicked
   if (didlose == true) {
     count = 0;
     start1();
   }
 
-
+//would chack if mouse is over and maeke the tweezers have eye
   if (example == true) {
     isgot = true;
   }
 }
-
+//was gpomg tp be used for eye movement 
+//(scrapped idea)
 void mouseDragged() {
   if (mouseX < 450) {
     if (mousePressed == true) {
@@ -142,18 +148,19 @@ void start1() {
   for (int i = 0; i < 6; i++) {
     posX = random(70, 205);
 
-
+//calls the objects in an arrayh
     E[i] = new eye(posX, (140 + i*25));
     ES[i] = new eyesocket(posX, (140 + i*25));
   }
 }
+//checks if the loss condition is met and mades "did lose" true
 
 void lose() {
   didlose = true;
   fill (255, 0, 0);
   rect(0, 0, 600, 400);
 
-
+//creates a red screen and the click anywhere text
   fill(0);
   textSize(52);
   text("Click anywhere to restart", 0, 200);
